@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy – SolarSavings.fyi</title>
+  <meta name="description" content="Privacy Policy for SolarSavings.fyi. Learn how we collect, use, and protect your personal information." />
+
+  <!-- Google Fonts: Sora + DM Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ══════════════════════════════════════════
+       CSS VARIABLES — identical to index.html
+    ══════════════════════════════════════════ */
+    :root {
+      --navy:        #0f172a;
+      --navy-card:   #1e293b;
+      --navy-input:  #0f172a;
+      --navy-border: rgba(255,255,255,0.07);
+      --gold:        #f59e0b;
+      --gold-light:  #fcd34d;
+      --gold-glow:   rgba(245,158,11,0.15);
+      --gold-border: rgba(245,158,11,0.30);
+      --white:       #ffffff;
+      --text-body:   #cbd5e1;
+      --text-muted:  #94a3b8;
+      --text-faint:  rgba(148,163,184,0.45);
+      --green:       #22c55e;
+      --radius:      14px;
+      --shadow:      0 4px 32px rgba(0,0,0,0.40);
+    }
+
+    /* ══════════════════════════════════════════
+       RESET + BASE
+    ══════════════════════════════════════════ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--navy);
+      color: var(--text-body);
+      min-height: 100vh;
+      line-height: 1.75;
+    }
+
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ══════════════════════════════════════════
+       NAVIGATION
+    ══════════════════════════════════════════ */
+    nav {
+      background: var(--navy);
+      border-bottom: 1px solid rgba(245,158,11,0.15);
+      padding: 0 24px;
+      position: sticky;
+      top: 0;
+      z-index: 200;
+    }
+
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 62px;
+    }
+
+    .nav-logo {
+      font-family: 'Sora', sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-logo span { color: var(--gold); }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); text-decoration: none; }
+
+    /* ══════════════════════════════════════════
+       PAGE HERO
+    ══════════════════════════════════════════ */
+    .page-hero {
+      padding: 52px 24px 36px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-hero::before {
+      content: '';
+      position: absolute;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(245,158,11,0.08) 0%, transparent 70%);
+      top: -140px; left: 50%;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    .page-hero h1 {
+      font-family: 'Sora', sans-serif;
+      font-size: clamp(1.7rem, 4vw, 2.5rem);
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+
+    .page-hero .updated {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* ══════════════════════════════════════════
+       CONTENT CONTAINER
+    ══════════════════════════════════════════ */
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 20px 80px;
+    }
+
+    /* ══════════════════════════════════════════
+       TABLE OF CONTENTS CARD
+    ══════════════════════════════════════════ */
+    .toc-card {
+      background: var(--navy-card);
+      border: 1px solid var(--navy-border);
+      border-left: 3px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 28px 32px;
+      margin-bottom: 32px;
+      box-shadow: var(--shadow);
+    }
+
+    .toc-card h2 {
+      font-family: 'Sora', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .toc-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 24px;
+    }
+
+    @media (max-width: 520px) { .toc-list { grid-template-columns: 1fr; } }
+
+    .toc-list li a {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.2s;
+    }
+
+    .toc-list li a:hover { color: var(--gold); text-decoration: none; }
+
+    .toc-list li a::before {
+      content: '→';
+      font-size: 0.8rem;
+      color: var(--gold);
+      opacity: 0.6;
+      flex-shrink: 0;
+    }
+
+    /* ══════════════════════════════════════════
+       POLICY SECTIONS
+    ══════════════════════════════════════════ */
+    .policy-section {
+      background: var(--navy-card);
+      border: 1px solid var(--navy-border);
+      border-radius: var(--radius);
+      padding: 32px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    @media (max-width: 560px) { .policy-section { padding: 22px; } }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--navy-border);
+    }
+
+    .section-icon {
+      width: 38px; height: 38px;
+      background: var(--gold-glow);
+      border-radius: 9px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .section-header h2 {
+      font-family: 'Sora', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .policy-section p {
+      font-size: 0.93rem;
+      color: var(--text-body);
+      margin-bottom: 14px;
+      line-height: 1.75;
+    }
+
+    .policy-section p:last-child { margin-bottom: 0; }
+
+    .policy-section h3 {
+      font-family: 'Sora', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--white);
+      margin: 20px 0 10px;
+    }
+
+    /* Inline lists inside policy sections */
+    .policy-list {
+      list-style: none;
+      margin: 0 0 14px 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .policy-list li {
+      font-size: 0.92rem;
+      color: var(--text-body);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      line-height: 1.6;
+    }
+
+    .policy-list li::before {
+      content: '✓';
+      color: var(--gold);
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* Highlighted notice box */
+    .notice-box {
+      background: rgba(245,158,11,0.07);
+      border: 1px solid var(--gold-border);
+      border-radius: 9px;
+      padding: 16px 20px;
+      margin: 16px 0;
+      font-size: 0.88rem;
+      color: var(--text-body);
+      line-height: 1.65;
+    }
+
+    .notice-box strong { color: var(--gold-light); }
+
+    /* Third-party table */
+    .third-party-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 0.87rem;
+    }
+
+    .third-party-table th {
+      background: rgba(255,255,255,0.04);
+      color: var(--text-muted);
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 10px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--navy-border);
+    }
+
+    .third-party-table td {
+      padding: 11px 14px;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      color: var(--text-body);
+      vertical-align: top;
+    }
+
+    .third-party-table tr:last-child td { border-bottom: none; }
+
+    .third-party-table td a { font-size: 0.83rem; }
+
+    /* ══════════════════════════════════════════
+       CONTACT CARD
+    ══════════════════════════════════════════ */
+    .contact-card {
+      background: linear-gradient(135deg, rgba(245,158,11,0.06) 0%, rgba(30,41,59,0) 100%);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius);
+      padding: 28px 32px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .contact-card h2 {
+      font-family: 'Sora', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+
+    .contact-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .btn-contact {
+      display: inline-block;
+      padding: 11px 28px;
+      background: var(--gold);
+      color: var(--navy);
+      border-radius: 9px;
+      font-family: 'Sora', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-contact:hover {
+      background: var(--gold-light);
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+
+    /* ══════════════════════════════════════════
+       BACK LINK
+    ══════════════════════════════════════════ */
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+      transition: color 0.2s;
+    }
+    .back-link:hover { color: var(--gold); text-decoration: none; }
+
+    /* ══════════════════════════════════════════
+       FOOTER
+    ══════════════════════════════════════════ */
+    footer {
+      background: rgba(0,0,0,0.25);
+      border-top: 1px solid rgba(255,255,255,0.05);
+      padding: 28px 24px;
+      text-align: center;
+    }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .footer-links a {
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--gold); text-decoration: none; }
+    .footer-copy {
+      font-size: 0.76rem;
+      color: rgba(148,163,184,0.35);
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAVIGATION ─────────────────────────────── -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">☀️ Solar<span>Savings</span>.fyi</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Calculator</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ── PAGE HERO ──────────────────────────────── -->
+<section class="page-hero">
+  <h1>🔒 Privacy Policy</h1>
+  <p class="updated">Last updated: June 1, 2025 &nbsp;·&nbsp; Effective immediately</p>
+</section>
+
+<!-- ── CONTENT ────────────────────────────────── -->
+<main class="container">
+
+  <a href="index.html" class="back-link">← Back to Solar Calculator</a>
+
+  <!-- TABLE OF CONTENTS -->
+  <div class="toc-card">
+    <h2>Contents</h2>
+    <ol class="toc-list">
+      <li><a href="#section-overview">Overview</a></li>
+      <li><a href="#section-collect">Information We Collect</a></li>
+      <li><a href="#section-use">How We Use Your Information</a></li>
+      <li><a href="#section-cookies">Cookies &amp; Tracking</a></li>
+      <li><a href="#section-adsense">Google AdSense &amp; Advertising</a></li>
+      <li><a href="#section-mailchimp">Email &amp; Mailchimp</a></li>
+      <li><a href="#section-third-party">Third-Party Services</a></li>
+      <li><a href="#section-rights">Your Rights &amp; Choices</a></li>
+      <li><a href="#section-security">Data Security</a></li>
+      <li><a href="#section-children">Children's Privacy</a></li>
+      <li><a href="#section-changes">Policy Changes</a></li>
+      <li><a href="#section-contact">Contact Us</a></li>
+    </ol>
+  </div>
+
+  <!-- 1. OVERVIEW -->
+  <div class="policy-section" id="section-overview">
+    <div class="section-header">
+      <div class="section-icon">📋</div>
+      <h2>1. Overview</h2>
+    </div>
+    <p>
+      Welcome to <strong style="color:var(--white)">SolarSavings.fyi</strong> ("we," "us," or "our"). We are committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website at <strong style="color:var(--white)">solarsavings.fyi</strong>.
+    </p>
+    <p>
+      Please read this policy carefully. By using our website, you agree to the collection and use of information in accordance with this policy. If you do not agree with any part of this policy, please do not use our website.
+    </p>
+    <div class="notice-box">
+      <strong>Summary in plain English:</strong> We collect your name, email, and ZIP code when you unlock your solar report. We use it to send you your report via email. We show ads through Google AdSense, which uses cookies. We do not sell your personal data.
+    </div>
+  </div>
+
+  <!-- 2. INFORMATION WE COLLECT -->
+  <div class="policy-section" id="section-collect">
+    <div class="section-header">
+      <div class="section-icon">📥</div>
+      <h2>2. Information We Collect</h2>
+    </div>
+
+    <h3>Information You Provide Directly</h3>
+    <p>When you unlock your full solar savings report, you voluntarily provide:</p>
+    <ul class="policy-list">
+      <li><strong style="color:var(--white)">First name</strong> — used to personalize your report and our emails to you</li>
+      <li><strong style="color:var(--white)">Email address</strong> — used to deliver your report and occasional solar tips</li>
+      <li><strong style="color:var(--white)">ZIP code</strong> — used to improve the accuracy of your savings estimate</li>
+    </ul>
+    <p>We also process the following data you enter into the calculator, but <strong style="color:var(--white)">we do not store it on our servers</strong>:</p>
+    <ul class="policy-list">
+      <li>Monthly electricity bill amount</li>
+      <li>U.S. state selection</li>
+    </ul>
+
+    <h3>Information Collected Automatically</h3>
+    <p>When you visit our website, certain information is collected automatically by our hosting provider (Vercel) and analytics/advertising tools:</p>
+    <ul class="policy-list">
+      <li><strong style="color:var(--white)">Log data</strong> — IP address, browser type, pages visited, time and date of visit, referring URL</li>
+      <li><strong style="color:var(--white)">Device information</strong> — device type, operating system, screen resolution</li>
+      <li><strong style="color:var(--white)">Cookies and similar tracking technologies</strong> — see Section 4 for full details</li>
+    </ul>
+  </div>
+
+  <!-- 3. HOW WE USE YOUR INFORMATION -->
+  <div class="policy-section" id="section-use">
+    <div class="section-header">
+      <div class="section-icon">⚙️</div>
+      <h2>3. How We Use Your Information</h2>
+    </div>
+    <p>We use the information we collect for the following purposes:</p>
+    <ul class="policy-list">
+      <li>To deliver your personalized solar savings report to your inbox</li>
+      <li>To send occasional educational emails about solar energy savings (you can unsubscribe at any time)</li>
+      <li>To improve the accuracy and relevance of our calculator</li>
+      <li>To analyze website traffic and improve user experience</li>
+      <li>To display relevant advertisements via Google AdSense</li>
+      <li>To comply with applicable laws and protect our legal rights</li>
+    </ul>
+    <p>
+      We do <strong style="color:var(--white)">not</strong> sell, rent, or trade your personal information to third parties for their marketing purposes.
+    </p>
+  </div>
+
+  <!-- 4. COOKIES & TRACKING -->
+  <div class="policy-section" id="section-cookies">
+    <div class="section-header">
+      <div class="section-icon">🍪</div>
+      <h2>4. Cookies &amp; Tracking Technologies</h2>
+    </div>
+    <p>
+      Our website uses cookies — small text files stored on your device — and similar technologies. Here is what we use and why:
+    </p>
+
+    <h3>Essential Cookies</h3>
+    <p>
+      These cookies are necessary for the website to function. They do not collect personally identifiable information. They cannot be disabled.
+    </p>
+
+    <h3>Analytics Cookies</h3>
+    <p>
+      We may use services such as Google Analytics to understand how visitors interact with our site — which pages are visited, how long users stay, and what features they use. This data is aggregated and anonymous. You can opt out via the <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">Google Analytics Opt-Out Browser Add-on</a>.
+    </p>
+
+    <h3>Advertising Cookies</h3>
+    <p>
+      We use Google AdSense to display advertisements on our site. Google AdSense uses cookies to serve ads based on your prior visits to our website or other websites. See Section 5 for full details.
+    </p>
+
+    <h3>Managing Cookies</h3>
+    <p>
+      You can control and delete cookies through your browser settings. Note that disabling cookies may affect the functionality of some parts of our website. For more information on managing cookies, visit <a href="https://www.allaboutcookies.org" target="_blank" rel="noopener">allaboutcookies.org</a>.
+    </p>
+  </div>
+
+  <!-- 5. GOOGLE ADSENSE -->
+  <div class="policy-section" id="section-adsense">
+    <div class="section-header">
+      <div class="section-icon">📢</div>
+      <h2>5. Google AdSense &amp; Advertising</h2>
+    </div>
+    <p>
+      We use <strong style="color:var(--white)">Google AdSense</strong>, a third-party advertising service provided by Google LLC, to display advertisements on our website. Google AdSense uses cookies and web beacons to serve ads based on your interests and prior browsing behavior.
+    </p>
+    <div class="notice-box">
+      <strong>What this means for you:</strong> Google may use cookies to show you ads on SolarSavings.fyi and on other websites across the internet. The ads you see may be personalized based on your browsing history. This is standard practice across most ad-supported websites.
+    </div>
+    <p>Google's use of advertising cookies enables it and its partners to serve ads to you based on your visit to our site and/or other sites on the internet. You may opt out of personalized advertising by visiting:</p>
+    <ul class="policy-list">
+      <li><a href="https://www.google.com/settings/ads" target="_blank" rel="noopener">Google Ads Settings</a> — manage your ad personalization preferences</li>
+      <li><a href="https://optout.aboutads.info/" target="_blank" rel="noopener">aboutads.info</a> — opt out of interest-based advertising from participating companies</li>
+      <li><a href="https://optout.networkadvertising.org/" target="_blank" rel="noopener">Network Advertising Initiative Opt-Out</a></li>
+    </ul>
+    <p>
+      For more information on how Google collects and uses data, please visit the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a> and <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">How Google uses data when you use our partners' sites or apps</a>.
+    </p>
+  </div>
+
+  <!-- 6. MAILCHIMP -->
+  <div class="policy-section" id="section-mailchimp">
+    <div class="section-header">
+      <div class="section-icon">📧</div>
+      <h2>6. Email Marketing &amp; Mailchimp</h2>
+    </div>
+    <p>
+      When you unlock your solar savings report, your name, email address, and ZIP code are submitted to our email service provider, <strong style="color:var(--white)">Mailchimp</strong> (The Rocket Science Group, LLC). Mailchimp stores this data on our behalf and is used to:
+    </p>
+    <ul class="policy-list">
+      <li>Send you your personalized solar savings report</li>
+      <li>Send occasional educational content about solar energy (typically no more than 1–2 emails per month)</li>
+    </ul>
+    <p>
+      <strong style="color:var(--white)">You can unsubscribe at any time</strong> by clicking the "unsubscribe" link in any email we send, or by contacting us directly at <a href="mailto:hello@solarsavings.fyi">hello@solarsavings.fyi</a>. After unsubscribing, we will not send you further marketing emails.
+    </p>
+    <p>
+      Mailchimp's data practices are governed by the <a href="https://mailchimp.com/legal/privacy/" target="_blank" rel="noopener">Mailchimp Privacy Policy</a>.
+    </p>
+  </div>
+
+  <!-- 7. THIRD-PARTY SERVICES -->
+  <div class="policy-section" id="section-third-party">
+    <div class="section-header">
+      <div class="section-icon">🔗</div>
+      <h2>7. Third-Party Services</h2>
+    </div>
+    <p>
+      Our website uses the following third-party services. Each has its own privacy policy governing their data use:
+    </p>
+
+    <table class="third-party-table">
+      <thead>
+        <tr>
+          <th>Service</th>
+          <th>Purpose</th>
+          <th>Privacy Policy</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong style="color:var(--white)">Google AdSense</strong></td>
+          <td>Display advertising</td>
+          <td><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">View Policy</a></td>
+        </tr>
+        <tr>
+          <td><strong style="color:var(--white)">Mailchimp</strong></td>
+          <td>Email delivery &amp; list management</td>
+          <td><a href="https://mailchimp.com/legal/privacy/" target="_blank" rel="noopener">View Policy</a></td>
+        </tr>
+        <tr>
+          <td><strong style="color:var(--white)">Vercel</strong></td>
+          <td>Website hosting</td>
+          <td><a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noopener">View Policy</a></td>
+        </tr>
+        <tr>
+          <td><strong style="color:var(--white)">Chart.js (jsDelivr CDN)</strong></td>
+          <td>Interactive charts</td>
+          <td><a href="https://www.jsdelivr.com/privacy-policy-jsdelivr-net" target="_blank" rel="noopener">View Policy</a></td>
+        </tr>
+        <tr>
+          <td><strong style="color:var(--white)">Google Fonts</strong></td>
+          <td>Web typography</td>
+          <td><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">View Policy</a></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>
+      We are not responsible for the privacy practices of these third-party services. We encourage you to review their privacy policies before providing personal information to them.
+    </p>
+  </div>
+
+  <!-- 8. YOUR RIGHTS -->
+  <div class="policy-section" id="section-rights">
+    <div class="section-header">
+      <div class="section-icon">⚖️</div>
+      <h2>8. Your Rights &amp; Choices</h2>
+    </div>
+    <p>Depending on your location, you may have the following rights regarding your personal data:</p>
+    <ul class="policy-list">
+      <li><strong style="color:var(--white)">Access</strong> — Request a copy of the personal information we hold about you</li>
+      <li><strong style="color:var(--white)">Correction</strong> — Request correction of inaccurate or incomplete data</li>
+      <li><strong style="color:var(--white)">Deletion</strong> — Request deletion of your personal data ("right to be forgotten")</li>
+      <li><strong style="color:var(--white)">Opt-out of emails</strong> — Unsubscribe from marketing emails at any time via the unsubscribe link or by contacting us</li>
+      <li><strong style="color:var(--white)">Opt-out of personalized ads</strong> — Use the Google Ads Settings link in Section 5 above</li>
+      <li><strong style="color:var(--white)">Data portability</strong> — Request your data in a portable format where technically feasible</li>
+    </ul>
+    <p>
+      To exercise any of these rights, please contact us at <a href="mailto:hello@solarsavings.fyi">hello@solarsavings.fyi</a>. We will respond within 30 days.
+    </p>
+
+    <h3>California Residents (CCPA)</h3>
+    <p>
+      If you are a California resident, you have additional rights under the California Consumer Privacy Act (CCPA), including the right to know what personal information is collected, the right to delete personal information, and the right to opt out of the sale of personal information. We do not sell personal information. To submit a CCPA request, contact us at <a href="mailto:hello@solarsavings.fyi">hello@solarsavings.fyi</a>.
+    </p>
+  </div>
+
+  <!-- 9. SECURITY -->
+  <div class="policy-section" id="section-security">
+    <div class="section-header">
+      <div class="section-icon">🛡️</div>
+      <h2>9. Data Security</h2>
+    </div>
+    <p>
+      We take reasonable measures to protect your personal information from unauthorized access, use, or disclosure. Our website is served over HTTPS (SSL/TLS encryption). We use reputable third-party services (Mailchimp, Vercel) that maintain industry-standard security practices.
+    </p>
+    <p>
+      However, no method of transmission over the internet or electronic storage is 100% secure. While we strive to protect your personal information, we cannot guarantee absolute security. In the event of a data breach that affects your personal information, we will notify you as required by applicable law.
+    </p>
+  </div>
+
+  <!-- 10. CHILDREN'S PRIVACY -->
+  <div class="policy-section" id="section-children">
+    <div class="section-header">
+      <div class="section-icon">👶</div>
+      <h2>10. Children's Privacy</h2>
+    </div>
+    <p>
+      Our website is not directed to individuals under the age of 13, and we do not knowingly collect personal information from children under 13. If you are a parent or guardian and believe your child has provided us with personal information, please contact us at <a href="mailto:hello@solarsavings.fyi">hello@solarsavings.fyi</a> and we will promptly delete such information.
+    </p>
+    <p>
+      If we become aware that we have collected personal information from a child under 13 without parental consent, we will take steps to remove that information from our servers.
+    </p>
+  </div>
+
+  <!-- 11. POLICY CHANGES -->
+  <div class="policy-section" id="section-changes">
+    <div class="section-header">
+      <div class="section-icon">🔄</div>
+      <h2>11. Changes to This Policy</h2>
+    </div>
+    <p>
+      We may update this Privacy Policy from time to time to reflect changes in our practices, technology, legal requirements, or other factors. When we update the policy, we will revise the "Last updated" date at the top of this page.
+    </p>
+    <p>
+      We encourage you to review this policy periodically. Your continued use of our website after any changes constitutes your acceptance of the updated policy. If we make material changes that significantly affect how we handle your personal information, we will make reasonable efforts to notify you (for example, by sending an email to subscribers).
+    </p>
+  </div>
+
+  <!-- 12. CONTACT -->
+  <div class="contact-card" id="section-contact">
+    <h2>12. Contact Us</h2>
+    <p>
+      If you have questions, concerns, or requests regarding this Privacy Policy or our data practices, please reach out — we're happy to help.
+    </p>
+    <p style="color:var(--text-muted); font-size:0.88rem; margin-bottom:18px;">
+      📧 <a href="mailto:hello@solarsavings.fyi">hello@solarsavings.fyi</a>
+      &nbsp;·&nbsp;
+      🌐 SolarSavings.fyi
+    </p>
+    <a href="contact.html" class="btn-contact">Send Us a Message →</a>
+  </div>
+
+</main><!-- /container -->
+
+
+<!-- ── FOOTER ─────────────────────────────────── -->
+<footer>
+  <div class="footer-links">
+    <a href="index.html">Calculator</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="privacy-policy.html">Privacy Policy</a>
+  </div>
+  <p class="footer-copy">© 2025 SolarSavings.fyi · Estimates for informational purposes only · Data sourced from EIA &amp; NREL</p>
+</footer>
+
+</body>
+</html>

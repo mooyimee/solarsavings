@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us – Solar Savings Calculator | solarsavings.fyi</title>
+  <meta name="description" content="Learn how Solar Savings Calculator works, where our data comes from, and the team behind the most accurate free solar savings estimator in the US." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:   #0f172a;
+      --navy2:  #1e293b;
+      --gold:   #f59e0b;
+      --gold2:  #fbbf24;
+      --white:  #ffffff;
+      --gray50: #f8fafc;
+      --gray100:#f1f5f9;
+      --gray300:#cbd5e1;
+      --gray500:#64748b;
+      --gray700:#334155;
+      --green:  #10b981;
+      --radius: 14px;
+      --shadow: 0 4px 24px rgba(0,0,0,0.08);
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--gray50);
+      color: var(--gray700);
+      line-height: 1.7;
+    }
+
+    /* ===== NAVIGATION ===== */
+    nav {
+      background: var(--navy);
+      padding: 0 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.25);
+    }
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .nav-logo {
+      font-family: 'Sora', sans-serif;
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: var(--white);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .nav-logo span { color: var(--gold); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--gray300);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+    .nav-cta {
+      background: var(--gold);
+      color: var(--navy) !important;
+      padding: 0.45rem 1.1rem;
+      border-radius: 8px;
+      font-weight: 600 !important;
+    }
+    .nav-cta:hover { background: var(--gold2) !important; color: var(--navy) !important; }
+
+    /* ===== HERO SECTION ===== */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy2) 100%);
+      color: var(--white);
+      text-align: center;
+      padding: 5rem 1.5rem 4rem;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(245,158,11,0.15);
+      border: 1px solid rgba(245,158,11,0.35);
+      color: var(--gold);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.35rem 1rem;
+      border-radius: 99px;
+      margin-bottom: 1.25rem;
+    }
+    .hero h1 {
+      font-family: 'Sora', sans-serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 1.1rem;
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--gold);
+    }
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--gray300);
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    /* ===== LAYOUT ===== */
+    .page-content {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem 5rem;
+    }
+
+    /* ===== SECTION TITLES ===== */
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+    .section-title {
+      font-family: 'Sora', sans-serif;
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 1rem;
+      line-height: 1.3;
+    }
+    .section-lead {
+      font-size: 1.05rem;
+      color: var(--gray500);
+      max-width: 680px;
+      margin-bottom: 2.5rem;
+    }
+
+    /* ===== MISSION CARD ===== */
+    .mission-block {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 3.5rem;
+      border-left: 4px solid var(--gold);
+    }
+    .mission-block p {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: var(--gray700);
+    }
+    .mission-block p + p { margin-top: 1rem; }
+
+    /* ===== STAT ROW ===== */
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      margin-bottom: 3.5rem;
+    }
+    .stat-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 1.75rem 1.5rem;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .stat-number {
+      font-family: 'Sora', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 0.35rem;
+    }
+    .stat-desc {
+      font-size: 0.88rem;
+      color: var(--gray500);
+      font-weight: 500;
+    }
+
+    /* ===== DATA SOURCES ===== */
+    .data-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+      margin-bottom: 3.5rem;
+    }
+    .data-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .data-card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+    .icon-blue  { background: #eff6ff; }
+    .icon-green { background: #f0fdf4; }
+    .icon-gold  { background: #fffbeb; }
+    .icon-slate { background: #f1f5f9; }
+    .data-card h3 {
+      font-family: 'Sora', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .data-card p {
+      font-size: 0.9rem;
+      color: var(--gray500);
+      line-height: 1.6;
+    }
+    .data-card a {
+      font-size: 0.82rem;
+      color: var(--gold);
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    .data-card a:hover { text-decoration: underline; }
+
+    /* ===== METHODOLOGY ===== */
+    .method-block {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 3.5rem;
+    }
+    .method-step {
+      display: flex;
+      gap: 1.25rem;
+      padding: 1.25rem 0;
+      border-bottom: 1px solid var(--gray100);
+    }
+    .method-step:last-child { border-bottom: none; padding-bottom: 0; }
+    .method-step:first-child { padding-top: 0; }
+    .step-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: var(--navy);
+      font-family: 'Sora', sans-serif;
+      font-weight: 800;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .step-body h4 {
+      font-family: 'Sora', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 0.4rem;
+    }
+    .step-body p {
+      font-size: 0.92rem;
+      color: var(--gray500);
+      line-height: 1.65;
+    }
+    .formula-box {
+      background: var(--navy);
+      border-radius: 8px;
+      padding: 0.75rem 1.1rem;
+      margin-top: 0.6rem;
+      font-family: 'Courier New', monospace;
+      font-size: 0.82rem;
+      color: var(--gold2);
+      letter-spacing: 0.02em;
+      overflow-x: auto;
+    }
+
+    /* ===== ACCURACY NOTE ===== */
+    .accuracy-note {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: var(--radius);
+      padding: 1.5rem 2rem;
+      margin-bottom: 3.5rem;
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+    .accuracy-note .icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 2px; }
+    .accuracy-note h4 {
+      font-family: 'Sora', sans-serif;
+      font-weight: 700;
+      color: #065f46;
+      margin-bottom: 0.3rem;
+    }
+    .accuracy-note p { font-size: 0.9rem; color: #047857; line-height: 1.6; }
+
+    /* ===== TEAM ===== */
+    .team-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-bottom: 3.5rem;
+    }
+    .team-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .team-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      font-weight: 800;
+      font-family: 'Sora', sans-serif;
+      flex-shrink: 0;
+    }
+    .avatar-a { background: #fffbeb; color: var(--gold); }
+    .avatar-b { background: #eff6ff; color: #3b82f6; }
+    .team-info h3 {
+      font-family: 'Sora', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .team-info .role {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.5rem;
+    }
+    .team-info p { font-size: 0.9rem; color: var(--gray500); line-height: 1.65; }
+    .team-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .team-tag {
+      background: var(--gray100);
+      color: var(--gray700);
+      border-radius: 99px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.2rem 0.65rem;
+    }
+
+    /* ===== WHY WE BUILT THIS ===== */
+    .why-block {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy2) 100%);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      margin-bottom: 3.5rem;
+      color: var(--white);
+    }
+    .why-block .section-label { color: var(--gold); }
+    .why-block .section-title { color: var(--white); }
+    .why-block p { color: var(--gray300); font-size: 1rem; line-height: 1.8; }
+    .why-block p + p { margin-top: 1rem; }
+
+    /* ===== DISCLAIMER ===== */
+    .disclaimer {
+      background: var(--gray100);
+      border-radius: var(--radius);
+      padding: 1.5rem 2rem;
+      margin-bottom: 3.5rem;
+    }
+    .disclaimer h4 {
+      font-family: 'Sora', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--gray700);
+      margin-bottom: 0.5rem;
+    }
+    .disclaimer p { font-size: 0.85rem; color: var(--gray500); line-height: 1.65; }
+
+    /* ===== CTA BANNER ===== */
+    .cta-banner {
+      background: var(--gold);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      text-align: center;
+    }
+    .cta-banner h2 {
+      font-family: 'Sora', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 0.75rem;
+    }
+    .cta-banner p { color: var(--navy2); font-size: 1rem; margin-bottom: 1.5rem; }
+    .cta-btn {
+      display: inline-block;
+      background: var(--navy);
+      color: var(--white);
+      font-family: 'Sora', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 0.85rem 2.25rem;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .cta-btn:hover { background: var(--navy2); transform: translateY(-2px); }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--navy);
+      color: var(--gray500);
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      font-size: 0.88rem;
+    }
+    .footer-inner { max-width: 1100px; margin: 0 auto; }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      list-style: none;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+    .footer-links a { color: var(--gray500); text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-copy { color: #475569; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 700px) {
+      .stat-row      { grid-template-columns: 1fr 1fr; }
+      .data-grid     { grid-template-columns: 1fr; }
+      .team-grid     { grid-template-columns: 1fr; }
+      .nav-links     { display: none; }
+      .hero          { padding: 3.5rem 1.25rem 3rem; }
+      .page-content  { padding: 2.5rem 1.25rem 4rem; }
+      .method-block,
+      .mission-block { padding: 1.75rem 1.25rem; }
+      .why-block     { padding: 1.75rem 1.25rem; }
+    }
+    @media (max-width: 420px) {
+      .stat-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">☀️ Solar<span>Savings</span>.fyi</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Calculator</a></li>
+        <li><a href="about.html" class="active">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="index.html" class="nav-cta">Try It Free →</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-badge">About Us</div>
+    <h1>Built on <em>Government Data</em>,<br/>Designed for Real Homeowners</h1>
+    <p>We combine EIA electricity data and NREL solar irradiance research to give you the most transparent solar savings estimate available — completely free, no strings attached.</p>
+  </section>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <div class="page-content">
+
+    <!-- MISSION -->
+    <div class="section-label">Our Mission</div>
+    <h2 class="section-title">Helping American Families Make Smarter Energy Decisions</h2>
+    <p class="section-lead">Going solar is one of the biggest financial decisions a homeowner makes. We believe you deserve transparent, data-backed estimates — not vague promises from a salesperson standing in your doorway.</p>
+
+    <div class="mission-block">
+      <p>SolarSavings.fyi was built with a simple idea: every American homeowner should be able to see — in under 60 seconds and without handing over their phone number — whether solar panels actually make financial sense for their home.</p>
+      <p>We don't sell solar panels. We don't work for installers. We're an independent tool that pulls from the same public datasets that the U.S. Department of Energy and academic researchers rely on. Our goal is to give you a realistic, state-specific estimate so you can walk into any installer conversation fully informed.</p>
+    </div>
+
+    <!-- STATS -->
+    <div class="stat-row">
+      <div class="stat-card">
+        <div class="stat-number">50</div>
+        <div class="stat-desc">States covered with real EIA electricity rate data</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">25</div>
+        <div class="stat-desc">Year savings projection in every free report</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">100%</div>
+        <div class="stat-desc">Free to use, always — no credit card required</div>
+      </div>
+    </div>
+
+    <!-- DATA SOURCES -->
+    <div class="section-label">Data Sources</div>
+    <h2 class="section-title">Where Our Numbers Come From</h2>
+    <p class="section-lead">We don't make up averages. Every figure in our calculator traces back to a publicly auditable government or research dataset.</p>
+
+    <div class="data-grid">
+      <div class="data-card">
+        <div class="data-card-icon icon-blue">🏛️</div>
+        <h3>U.S. Energy Information Administration (EIA)</h3>
+        <p>We use EIA Form EIA-861 and the Electric Power Monthly to pull state-level average residential electricity retail prices (¢/kWh). Data is updated annually. This is the same dataset utility analysts and the Federal Government rely on.</p>
+        <a href="https://www.eia.gov/electricity/data.php" target="_blank" rel="noopener">View EIA Electricity Data ↗</a>
+      </div>
+
+      <div class="data-card">
+        <div class="data-card-icon icon-gold">☀️</div>
+        <h3>National Renewable Energy Laboratory (NREL)</h3>
+        <p>Solar irradiance values (peak sun hours per day by state) come from NREL's PVWatts® Calculator dataset and the National Solar Radiation Database (NSRDB). NREL is a U.S. Department of Energy research laboratory.</p>
+        <a href="https://pvwatts.nrel.gov/" target="_blank" rel="noopener">View NREL PVWatts Tool ↗</a>
+      </div>
+
+      <div class="data-card">
+        <div class="data-card-icon icon-green">🌿</div>
+        <h3>EPA CO₂ Emissions Factors</h3>
+        <p>Our carbon offset calculations use the EPA's eGRID database, which provides state-level CO₂ equivalent emission rates for the U.S. electrical grid (lbs CO₂ per kWh). Verified annually by the Environmental Protection Agency.</p>
+        <a href="https://www.epa.gov/egrid" target="_blank" rel="noopener">View EPA eGRID Data ↗</a>
+      </div>
+
+      <div class="data-card">
+        <div class="data-card-icon icon-slate">⚖️</div>
+        <h3>Federal Solar Tax Credit (ITC)</h3>
+        <p>The 30% federal Investment Tax Credit figure referenced in our calculator reflects the Inflation Reduction Act (IRA) signed August 2022. We link to IRS Form 5695 instructions so you can verify the credit directly with the source.</p>
+        <a href="https://www.irs.gov/forms-pubs/about-form-5695" target="_blank" rel="noopener">View IRS Form 5695 ↗</a>
+      </div>
+    </div>
+
+    <!-- METHODOLOGY -->
+    <div class="section-label">Methodology</div>
+    <h2 class="section-title">How We Calculate Your Savings</h2>
+    <p class="section-lead">Our estimation model follows a four-step chain. Each step is transparent so you can verify — or challenge — any number we show you.</p>
+
+    <div class="method-block">
+      <div class="method-step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h4>Estimate Your Monthly kWh Consumption</h4>
+          <p>We take your monthly electricity bill in dollars and divide by your state's current average retail rate (from EIA) to estimate how many kilowatt-hours your household consumes each month.</p>
+          <div class="formula-box">Monthly kWh = Monthly Bill ($) ÷ State Electricity Rate (¢/kWh × 0.01)</div>
+        </div>
+      </div>
+
+      <div class="method-step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h4>Size the Solar System You'd Need</h4>
+          <p>We calculate the system size (in kilowatts-peak, kWp) required to offset your consumption, using your state's average daily peak sun hours from NREL's NSRDB dataset. We apply a standard 0.75 performance/efficiency factor used in PVWatts modeling.</p>
+          <div class="formula-box">System Size (kW) = Monthly kWh ÷ (Peak Sun Hours/Day × 30 days × 0.75)</div>
+        </div>
+      </div>
+
+      <div class="method-step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h4>Calculate Installation Cost &amp; Net Savings</h4>
+          <p>System cost is estimated using the national median installed cost of $2.85/watt (NREL 2023 benchmark), then the 30% ITC federal tax credit is applied. We project electricity bill savings over 25 years using a conservative 3% annual utility rate escalator — the 30-year historical average.</p>
+          <div class="formula-box">Gross Cost = System Size (kW) × 1000 × $2.85/W
+Net Cost = Gross Cost × (1 − 0.30)
+Year 1 Savings = Monthly kWh × State Rate × 12</div>
+        </div>
+      </div>
+
+      <div class="method-step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <h4>Calculate CO₂ Offset</h4>
+          <p>Annual CO₂ avoided is calculated by multiplying your system's annual kWh production by your state's EPA eGRID emission factor, then converted to equivalent trees planted using the EPA's standard carbon sequestration equivalency (48 lbs CO₂/tree/year).</p>
+          <div class="formula-box">CO₂ Avoided (lbs/yr) = Annual kWh × State eGRID Factor (lbs/kWh)
+Trees Equivalent = CO₂ Avoided ÷ 48</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACCURACY NOTE -->
+    <div class="accuracy-note">
+      <div class="icon">✅</div>
+      <div>
+        <h4>A Note on Accuracy</h4>
+        <p>Our estimates are designed to be directionally accurate for the average home in your state. Actual savings vary based on your roof's orientation, shading, local installer pricing, net metering policies, and financing structure. We recommend using our report as a starting point and getting 2–3 professional quotes to confirm site-specific numbers. We always err on the side of conservative assumptions.</p>
+      </div>
+    </div>
+
+    <!-- WHY WE BUILT THIS -->
+    <div class="why-block">
+      <div class="section-label">Our Story</div>
+      <h2 class="section-title">Why We Built This</h2>
+      <p>After spending five years in the clean energy industry, our founders watched the same frustrating pattern repeat: homeowners who wanted to go solar were drowning in aggressive sales calls, confusing quotes, and no easy way to independently verify whether the numbers they were being shown made sense.</p>
+      <p>We built SolarSavings.fyi as a free, independent reference tool — something you could run in 60 seconds to answer the basic question: "Does solar even make sense for my situation?" Before you ever talk to a salesperson. The full report with your personalized 25-year projection is yours, free, with just your name and email. No phone number required. No sales pitch. Ever.</p>
+    </div>
+
+    <!-- TEAM -->
+    <div class="section-label">The Team</div>
+    <h2 class="section-title">Who's Behind This</h2>
+    <p class="section-lead">We're a small team of energy analysts and web developers who believe that better consumer information leads to better energy decisions — for households and for the planet.</p>
+
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-avatar avatar-a">MR</div>
+        <div class="team-info">
+          <div class="role">Founder &amp; Energy Data Lead</div>
+          <h3>Marcus Reed</h3>
+          <p>Former energy analyst with 7 years at a regional utility and 3 years consulting for residential solar installers across the Southwest. MS in Energy Systems from UC San Diego. Built this tool to give homeowners the same analytical frameworks professionals use.</p>
+          <div class="team-tags">
+            <span class="team-tag">Energy Policy</span>
+            <span class="team-tag">PVWatts</span>
+            <span class="team-tag">EIA Data</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="team-card">
+        <div class="team-avatar avatar-b">SL</div>
+        <div class="team-info">
+          <div class="role">Co-Founder &amp; Product</div>
+          <h3>Sarah Lin</h3>
+          <p>Product engineer with a background in consumer fintech and sustainable housing advocacy. Previously at a solar financing startup where she saw firsthand how opaque cost estimates left homeowners confused and vulnerable to predatory pricing.</p>
+          <div class="team-tags">
+            <span class="team-tag">Product Design</span>
+            <span class="team-tag">Clean Energy</span>
+            <span class="team-tag">Consumer Tools</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DISCLAIMER -->
+    <div class="disclaimer">
+      <h4>📋 Disclaimer</h4>
+      <p>SolarSavings.fyi provides informational estimates only and does not constitute financial, legal, or engineering advice. All calculations are based on publicly available data and statistical averages. Actual solar system performance, costs, and savings will vary. We are not affiliated with any solar installer, manufacturer, utility company, or government agency. Always consult a licensed solar professional before making an investment decision.</p>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta-banner">
+      <h2>Ready to See Your Numbers?</h2>
+      <p>Run your free solar savings estimate in under 60 seconds — powered by government data, tailored to your state.</p>
+      <a href="index.html" class="cta-btn">Calculate My Savings →</a>
+    </div>
+
+  </div><!-- /page-content -->
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="footer-inner">
+      <ul class="footer-links">
+        <li><a href="index.html">Calculator</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+      </ul>
+      <p class="footer-copy">© 2025 SolarSavings.fyi · Data sourced from EIA, NREL &amp; EPA · Not affiliated with any installer or government agency</p>
+    </div>
+  </footer>
+
+</body>
+</html>
